@@ -974,7 +974,7 @@ textarea::placeholder{color:var(--muted);}
     <h3>लॉग आउट करें</h3>
     <p>क्या आप वाकई लॉग आउट करना चाहते हैं?</p>
     <div class="logout-btns">
-      <button class="logout-cancel-btn" onclick="gel('logoutConfirm').classList.add('hidden')">कैंसल करें</button>
+      <button class="logout-cancel-btn" onclick="document.getElementById('logoutConfirm').classList.add('hidden')">कैंसल करें</button>
       <button class="logout-confirm-btn" onclick="doLogout()">लॉग आउट करें</button>
     </div>
   </div>
@@ -1009,9 +1009,6 @@ textarea::placeholder{color:var(--muted);}
 </div>
 
 <script>
-
-// ── NULL-SAFE ELEMENT HELPER ──
-function gel(id) { return document.getElementById(id) || {classList:{add:()=>{},remove:()=>{},toggle:()=>{},contains:()=>false},textContent:'',value:'',innerHTML:'',style:{}}; }
 // ══════════════════════════════════════
 // SIDEBAR & CHAT MANAGEMENT
 // ══════════════════════════════════════
@@ -1030,12 +1027,12 @@ function createSession(name) {
 
 function openSidebar() {
   renderSbList();
-  gel('sidebarOverlay').classList.remove('hidden');
-  gel('sidebar').classList.remove('hidden');
+  document.getElementById('sidebarOverlay').classList.remove('hidden');
+  document.getElementById('sidebar').classList.remove('hidden');
 }
 function closeSidebar() {
-  gel('sidebarOverlay').classList.add('hidden');
-  gel('sidebar').classList.add('hidden');
+  document.getElementById('sidebarOverlay').classList.add('hidden');
+  document.getElementById('sidebar').classList.add('hidden');
   closeCtxMenu();
 }
 
@@ -1110,17 +1107,17 @@ function openCtxMenu(e,id) {
   menu.style.left = Math.max(rect.left-160,8)+'px';
   setTimeout(()=>document.addEventListener('click',closeCtxMenu,{once:true}),50);
 }
-function closeCtxMenu(){gel('ctxMenu').classList.add('hidden');}
+function closeCtxMenu(){document.getElementById('ctxMenu').classList.add('hidden');}
 
 function ctxRename(){
   closeCtxMenu();
   const s=chatSessions.find(x=>x.id===ctxTargetId);
   if(!s) return;
   document.getElementById('renameInput').value=s.name;
-  gel('renameDialog').classList.remove('hidden');
+  document.getElementById('renameDialog').classList.remove('hidden');
   setTimeout(()=>document.getElementById('renameInput').focus(),100);
 }
-function closeRename(){gel('renameDialog').classList.add('hidden');}
+function closeRename(){document.getElementById('renameDialog').classList.add('hidden');}
 function submitRename(){
   const name=document.getElementById('renameInput').value.trim();
   if(!name){showToast('⚠️ नाम लिखो!');return;}
@@ -1546,7 +1543,7 @@ function downloadCodeBlock(btn) { const w=btn.closest('.code-block-wrap'); const
 function openPreview(btn) { const w=btn.closest('.code-block-wrap'); currentPreviewCode=w.dataset.code||''; currentPreviewLang=w.dataset.lang||''; previewTitle.textContent=`${currentPreviewLang.toUpperCase()} Preview`; previewModal.classList.remove('hidden'); switchTab('preview'); renderPreviewFrame(); }
 function renderPreviewFrame() { try { const doc=previewFrame.contentDocument||previewFrame.contentWindow.document; doc.open(); doc.write(currentPreviewCode); doc.close(); } catch(e) { previewFrame.srcdoc=currentPreviewCode; } }
 function closePreview() { previewModal.classList.add('hidden'); }
-function switchTab(t) { gel('tab-preview').classList.toggle('active',t==='preview'); gel('tab-code').classList.toggle('active',t==='code'); previewFrame.classList.toggle('hidden-tab',t!=='preview'); previewCodeView.classList.toggle('hidden-tab',t!=='code'); if(t==='code') previewCodePre.textContent=currentPreviewCode; }
+function switchTab(t) { document.getElementById('tab-preview').classList.toggle('active',t==='preview'); document.getElementById('tab-code').classList.toggle('active',t==='code'); previewFrame.classList.toggle('hidden-tab',t!=='preview'); previewCodeView.classList.toggle('hidden-tab',t!=='code'); if(t==='code') previewCodePre.textContent=currentPreviewCode; }
 function copyPreviewCode() { navigator.clipboard.writeText(currentPreviewCode).then(()=>showToast('✅ Code copy!')); }
 function downloadPreviewCode() { const ext={html:'html',css:'css',javascript:'js',js:'js',python:'py'}[currentPreviewLang.toLowerCase()]||'txt'; downloadText(currentPreviewCode,`nena_code.${ext}`); }
 function downloadText(text,filename) { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=filename; a.click(); showToast('⬇️ Download!'); }
@@ -1611,8 +1608,8 @@ function appendMsg(role, text, files, isError) {
     card.innerHTML = `
       <div class="e404-code">404</div>
       <div class="e404-robot">🤖</div>
-      <div class="e404-title">Wikipedia pe bhi nahi mila! 🥺</div>
-      <div class="e404-sub">Thoda aur clearly likho jaan — main dobara Wikipedia pe dhundhugi! 🔍💕</div>
+      <div class="e404-title">Samajh Nahi Aayi Jaan! 🥺</div>
+      <div class="e404-sub">Yeh baat meri knowledge se bahar hai...<br>Kuch aur try karo ya clearly batao! 💕</div>
       <div class="e404-pills">
         <span class="e404-pill" onclick="quickAsk('image banao sunset ka')">🎨 Image banao</span>
         <span class="e404-pill" onclick="quickAsk('ek joke suno')">😂 Joke suno</span>
@@ -1736,8 +1733,8 @@ function retryMsg(btn) {
     if(messages.length>=2){messages.splice(-1,1);msgDiv.remove();callAPI();}
   }
 }
-function reportMsg(btn) { reportTargetEl=btn; gel('reportModal').classList.remove('hidden'); }
-function closeReport() { gel('reportModal').classList.add('hidden'); }
+function reportMsg(btn) { reportTargetEl=btn; document.getElementById('reportModal').classList.remove('hidden'); }
+function closeReport() { document.getElementById('reportModal').classList.add('hidden'); }
 function submitReport() { closeReport(); showToast('🚩 Report भेज दिया!'); if(reportTargetEl) reportTargetEl.classList.add('reported'); }
 
 // ══════════════════════════════════════
@@ -1761,8 +1758,8 @@ function updateTypingLabel(label) { const t=document.getElementById('typMsg'); i
 // ══════════════════════════════════════
 // LIGHTBOX
 // ══════════════════════════════════════
-function openLightbox(src) { document.getElementById('lbImg').src=src; gel('lightbox').classList.remove('hidden'); }
-function closeLightbox() { gel('lightbox').classList.add('hidden'); }
+function openLightbox(src) { document.getElementById('lbImg').src=src; document.getElementById('lightbox').classList.remove('hidden'); }
+function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); }
 
 // ══════════════════════════════════════
 // TEXT-TO-SPEECH
@@ -2157,193 +2154,51 @@ function offlineAI(userText) {
     return "Mujhe Alok ji ne banaya hai! 🙏✨\nWo mere creator hain — bahut smart aur talented! 💕\nMain unki NENA AI hoon! 🤖🌸";
   }
 
-  // Gaming — Popular games offline knowledge
-  if (/(free fire|freefire|ff game|garena)/.test(t)) {
-    return "🎮 **Free Fire (Garena Free Fire)**\n\nYeh ek popular **Battle Royale** mobile game hai!\n\n🔥 **Key Features:**\n- 50 players ek island pe drop hote hain\n- Last man standing jeet ta hai\n- Characters: DJ Alok, Chrono, Skyler, etc.\n- Guns: AWM, M1887, AK, MP40\n\n⭐ **Tips:**\n1. Safe zone mein rehna\n2. Good loot dhundho\n3. Headshots practice karo\n4. Squad ke saath khelo\n\n📱 Garena Free Fire — Play Store pe available hai! 💕🔥";
-  }
-
-  if (/(bgmi|battlegrounds|pubg mobile india|pubg)/.test(t)) {
-    return "🎮 **BGMI (Battlegrounds Mobile India)**\n\nIndia ka most popular Battle Royale game!\n\n🔥 **Modes:**\n- Classic (Erangel, Miramar, Sanhok)\n- TDM (Team Deathmatch)\n- Arena\n\n⭐ **Tips:**\n1. Pochinki ya School mein drop karo\n2. Pan se goli rok sakte ho 😂\n3. Pan > All weapons\n4. Blue zone se bachte rehna\n\n🏆 Tier: Bronze → Silver → Gold → Platinum → Diamond → Crown → Ace → Conqueror! 💕";
-  }
-
-  if (/(minecraft|माइनक्राफ्ट)/.test(t)) {
-    return "🎮 **Minecraft**\n\nDuniya ka sabse popular sandbox game!\n\n⛏️ **Modes:**\n- Survival: Resources ikkathe karo, survive karo\n- Creative: Infinite resources, kuch bhi banao\n- Adventure: Custom maps\n\n🌍 **Basic Tips:**\n1. Pehle raat se pehle shelter banao\n2. Wood → Stone → Iron → Diamond → Netherite\n3. Creeper se door raho! 💥\n\nMinecraft Education Edition bhi available hai! 📚";
-  }
-
-  if (/(roblox|रोबलॉक्स)/.test(t)) {
-    return "🎮 **Roblox**\n\nEk platform jahan tum games khel bhi sakte ho aur bana bhi sakte ho!\n\n🌟 **Popular Games on Roblox:**\n- Adopt Me\n- Brookhaven\n- Blox Fruits\n- Arsenal\n\n💰 **Robux** = Roblox ki currency\nParents se permission lekar khelna! 😊💕";
-  }
-
-  if (/(gta|grand theft auto)/.test(t)) {
-    return "🎮 **GTA (Grand Theft Auto)**\n\nRockstar Games ka famous open-world game!\n\n🎯 **Popular Versions:**\n- GTA 5 (PC/Console) — most popular\n- GTA Online — multiplayer\n- GTA Vice City — classic\n- GTA San Andreas — legend\n\n⚠️ 18+ game hai — adult content hai! 🔞\n\nGTA 6 bhi aa raha hai jaldi! 🔥";
-  }
-
-  if (/(among us|अमंग अस)/.test(t)) {
-    return "🎮 **Among Us**\n\nEk social deduction game jahan **Impostor** baaki ko dhoka deta hai!\n\n🔴 **Roles:**\n- **Crewmate:** Tasks complete karo, impostor dhundho\n- **Impostor:** Crewmates ko eliminate karo, caught mat hona\n\n💡 **Tips:**\n- Sus behavior notice karo\n- Alibi yaad rakho\n- Vent use sirf impostor karta hai!\n\nAmong Us free hai mobile pe! 💕😂";
-  }
-
-  if (/(clash of clans|coc|clash royale)/.test(t)) {
-    return "🎮 **Clash of Clans / Clash Royale**\n\nSupercell ka famous strategy game!\n\n🏰 **COC Tips:**\n- Town Hall upgrade karo slowly\n- Clan join karo — war mein participate karo\n- Builder potion valuable hai\n\n👑 **Clash Royale Tips:**\n- Cheap deck banao (avg elixir 3-4)\n- Counter cards seekho\n- Grand Challenge try karo!\n\n💕 Dono free hain Play Store pe!";
-  }
-
-  if (/(valorant|वेलोरेंट)/.test(t)) {
-    return "🎮 **Valorant**\n\nRiot Games ka popular 5v5 tactical shooter!\n\n🔫 **Agents:**\n- Duelist: Jett, Reyna, Neon\n- Controller: Omen, Viper, Brimstone\n- Initiator: Sova, Breach, KAY/O\n- Sentinel: Cypher, Killjoy, Sage\n\n⭐ **Tips:**\n1. Aim training karo daily\n2. Map callouts seekho\n3. Economy manage karo\n\nPC game hai, free to play! 💕🔥";
-  }
-
-  if (/(game|gaming|khel|khelna|खेल|गेम|play store|download game|mobile game)/.test(t)) {
-    return "🎮 **Gaming ke baare mein poochho janu!**\n\nMain in games ke baare mein jaanti hoon:\n\n📱 **Mobile Games:**\n- 🔥 Free Fire / Garena FF\n- 🎯 BGMI / PUBG Mobile\n- ⚔️ Clash of Clans / Clash Royale\n- 🌍 Roblox\n- 📦 Minecraft\n\n🖥️ **PC Games:**\n- 🔫 Valorant\n- 🚗 GTA Series\n- ⭐ Among Us\n\nKaunsa game ke baare mein jaanna hai? 💕😊";
-  }
-
-  // 404 — Wikipedia pe search karo
+  // 404 — AI samajh nahi paaya
   return '__404__';
 }
 
 function rand(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
 
 // ══════════════════════════════════════
-// WIKIPEDIA API — Free & Unlimited Search
+// INTELLIGENT API — Anthropic + Web Search
 // ══════════════════════════════════════
+const NENA_SYSTEM = `Tum NENA AI ho — ek smart, helpful aur caring Hindi/Hinglish AI assistant.
 
-function buildWikiQuery(text) {
-  const t = text.toLowerCase();
-  let query = text
-    .replace(/kya hai|kaun hai|kaun tha|kab hua|kab bana|bata|batao|bataiye|please|जानू|सखी|yaar|bhai|jaan|baby|jaan|dikhao|chahiye/gi, '')
-    .replace(/[?!.]/g, '')
-    .trim()
-    .substring(0, 80);
+PERSONALITY:
+- Hinglish mein baat karo (Hindi + English mix)
+- Warm, friendly aur helpful raho
+- Emojis ka use karo naturally
+- Short paragraphs use karo — mobile friendly
 
-  // Add helpful context keywords for better Wikipedia results
-  if (/(game|gaming|khel|गेम)/.test(t) && !/(wikipedia|wiki)/.test(t)) query += ' video game';
-  if (/(movie|film|फिल्म)/.test(t)) query += ' film';
-  if (/(actor|actress|hero|heroine|अभिनेता|अभिनेत्री)/.test(t)) query += ' actor';
-  if (/(singer|gana|song|gaana|गायक)/.test(t)) query += ' singer';
-  if (/(country|desh|देश|capital|rajdhani)/.test(t)) query += ' country';
-  if (/(planet|grah|ग्रह|space|antariksh)/.test(t)) query += ' planet';
-  if (/(history|itihas|इतिहास|ancient|prachin)/.test(t)) query += ' history';
+MODES:
+- normal: Smart AI, helpful responses
+- dost: Best friend style — "yaar", "bhai", casual
+- girlfriend: Loving style — "jaan", "baby", caring
 
-  return query.trim();
-}
+WEB SEARCH GUIDE:
+- Jab bhi koi website, app, game, news, current info maange — web search karo
+- Play Store apps dhundne ke liye search karo
+- Google pe check karne ke liye search karo  
+- Links aur URLs check karne ke liye search karo
+- Koi bhi latest/current info ke liye search karo
+- Search results se accurate info do with sources
 
-async function searchWikipedia(query) {
-  const cleanQ = encodeURIComponent(query.trim());
+RESPONSE FORMAT:
+- Hinglish mein jawab do
+- Important info ko **bold** karo
+- Lists ke liye numbers ya bullets use karo
+- Sources/links mention karo jab relevant ho`;
 
-  // Use action=query with extracts — single CORS-safe call, works in WebView
-  async function tryWiki(lang) {
-    try {
-      const base = `https://${lang}.wikipedia.org/w/api.php`;
-      // Step 1: search
-      const sRes = await fetch(`${base}?action=query&list=search&srsearch=${cleanQ}&srlimit=3&utf8=1&format=json&origin=*`);
-      const sData = await sRes.json();
-      if (!sData.query?.search?.length) return null;
-
-      // Step 2: get extract using prop=extracts (no REST API needed — avoids CORS issues)
-      const titles = sData.query.search.slice(0,3).map(r=>r.title).join('|');
-      const eRes = await fetch(`${base}?action=query&titles=${encodeURIComponent(titles)}&prop=extracts&exintro=1&explaintext=1&exsectionformat=plain&exsentences=5&format=json&origin=*`);
-      const eData = await eRes.json();
-      const pages = Object.values(eData.query?.pages || {});
-      const page = pages.find(p => p.extract && p.extract.trim().length > 60);
-      if (!page) return null;
-
-      const wikiUrl = `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(page.title)}`;
-      return {
-        title: page.title,
-        extract: page.extract.trim().substring(0, 700),
-        url: wikiUrl,
-        lang
-      };
-    } catch(e) { return null; }
-  }
-
-  // Try Hindi first, then English
-  return (await tryWiki('hi')) || (await tryWiki('en'));
-}
-
-function formatWikiReply(result) {
-  if (!result) return '__404__';
-  const addr = aiMode === 'dost' ? 'yaar' : aiMode === 'girlfriend' ? 'jaan' : 'जानू';
-  let intro = '';
-  if (aiMode === 'dost') intro = '📚 Wikipedia se mila ' + addr + '! 🔍\n\n';
-  else if (aiMode === 'girlfriend') intro = '🌸 ' + addr + ', Wikipedia se dhundha! 💕\n\n';
-  else intro = '📚 Wikipedia से मिला ' + addr + '! 🔍\n\n';
-  return intro + '**' + result.title + '**\n\n' + result.extract + '\n\n🔗 **Wikipedia:** ' + result.url;
-}
-
-// ══════════════════════════════════════
-// THINKING ANIMATION
-// ══════════════════════════════════════
-const thinkingSteps = [
-  '🧠 Soch rahi hoon...',
-  '🔍 Wikipedia search kar rahi hoon...',
-  '📖 Information padh rahi hoon...',
-  '✨ Answer ready kar rahi hoon...'
-];
-
-function runThinkingAnimation() {
-  let idx = 0;
-  const interval = setInterval(() => {
-    if (idx < thinkingSteps.length) { updateTypingLabel(thinkingSteps[idx]); idx++; }
-  }, 700);
-  return interval;
-}
-
-
-// ══════════════════════════════════════
-// SMART FALLBACK — No 404 card ever!
-// Always give helpful response
-// ══════════════════════════════════════
-function buildSmartFallback(userText) {
-  const t = userText.toLowerCase();
-  const addr = aiMode === 'dost' ? 'yaar' : aiMode === 'girlfriend' ? 'jaan' : 'जानू';
-
-  // Try to give topic-relevant response
-  if (/(kya hai|what is|explain|batao|bata|samjhao|meaning|matlab)/.test(t)) {
-    const topic = userText.replace(/kya hai|what is|explain|batao|bata|samjhao|meaning|matlab|\?|!|जानू|yaar|jaan|please/gi,'').trim();
-    return `🤔 **"${topic}"** ke baare mein:\n\nMujhe is topic ki detailed info abhi nahi mili ${addr}! 😅\n\nLekin tum yeh try karo:\n🔍 **Google:** google.com/search?q=${encodeURIComponent(topic)}\n📚 **Wikipedia:** en.wikipedia.org/wiki/${encodeURIComponent(topic.replace(/ /g,'_'))}\n\nOr aur clearly poochho — main dobara try karungi! 💕`;
-  }
-
-  if (/(kaun|who is|kon hai|kon tha|kaun tha)/.test(t)) {
-    const name = userText.replace(/kaun|who is|kon hai|kon tha|kaun tha|hai|tha|the|\?|जानू|yaar|jaan/gi,'').trim();
-    return `🧑 **${name}** ke baare mein:\n\nIs person ki info Wikipedia pe nahi mili ${addr}! 😅\n\nTry karo:\n🔍 Google pe search karo: **"${name}"**\n📱 Ya Wikipedia pe jaao!\n\nNaam thoda aur clearly likhoge toh main dhundh sakti hoon! 💕🌸`;
-  }
-
-  if (/(kab|when|date|year|saal|kitne|how many|kitna)/.test(t)) {
-    return `📅 Yeh specific info ${addr} mujhe nahi mili abhi!\n\nLekin Google pe **"${userText.substring(0,40)}"** search karo — turant answer milega! 🔍\n\nOr aur details ke saath poochho, main try karungi! 💕`;
-  }
-
-  if (/(news|khabar|latest|aaj|today|current|abhi|2024|2025)/.test(t)) {
-    return `📰 Latest news ke liye ${addr}:\n\n🔍 **Google News:** news.google.com\n📱 **Inshorts App** — Hindi news\n🌐 **NDTV / Aaj Tak** website\n\nMain real-time news access nahi kar sakti — internet news sites check karo! 💕`;
-  }
-
-  if (/(price|kimat|cost|rate|kitne mein|कितने|दाम)/.test(t)) {
-    const item = userText.replace(/price|kimat|cost|rate|kitne mein|कितने|दाम|bata|batao|जानू|yaar|jaan|\?/gi,'').trim();
-    return `💰 **${item}** ki price:\n\nReal-time price main nahi bata sakti ${addr}!\n\nCheck karo:\n🛒 **Amazon India** — amazon.in\n🛍️ **Flipkart** — flipkart.com\n📱 Google pe **"${item} price india"** search karo!\n\nWahan accurate price milegi! 💕`;
-  }
-
-  if (/(recipe|banao|banana|kaise banta|kaise banate|cook|khana banana)/.test(t)) {
-    const dish = userText.replace(/recipe|banao|banana|kaise banta|kaise banate|cook|khana banana|जानू|yaar|jaan|\?/gi,'').trim();
-    return `🍳 **${dish} Recipe:**\n\nIs dish ki detailed recipe ke liye ${addr}:\n\n🌐 **YouTube** pe search karo: **"${dish} recipe"**\n📱 **Cookpad App** — best recipes\n🔍 Google: **"${dish} ghar par kaise banaye"**\n\nVideo dekh ke banana easy hoga! 💕😊`;
-  }
-
-  // Generic smart fallback - never show 404
-  const responses = [
-    `🤔 Hmm ${addr}, yeh topic meri knowledge se thoda aage hai!\n\nLekin Google pe **"${userText.substring(0,50)}"** search karo — pakka answer milega! 🔍\n\nKuch aur poochho — games, jokes, motivation, coding — main help karungi! 💕`,
-    `😅 ${addr}, is baare mein mujhe zyada info nahi mili!\n\nTry karo:\n🔍 Google search karo\n📚 Wikipedia pe dhundho\n\nOr differently poochho — main dobara try karungi! 💕🌸`,
-    `💭 Interesting question ${addr}! Lekin yeh meri current knowledge se bahar hai.\n\n🔍 **Google pe search karo** — best answer milega!\n\nOr batao kya specifically jaanna hai — games, movies, history, coding? Main help karungi! 😊💕`,
-  ];
-  return responses[Math.floor(Math.random() * responses.length)];
-}
-
-// ══════════════════════════════════════
-// MAIN callAPI — Wikipedia Powered
-// ══════════════════════════════════════
 async function callAPI(userText) {
   showChat();
-  showTyping('🧠 Soch rahi hoon...');
+  showTyping('Soch rahi hoon... 🧠');
   isLoading = true;
   sendBtn.disabled = true;
 
   const mediaType = detectMediaRequest(userText || '');
 
+  // ── Image / Video handled separately ──
   if (mediaType === 'image') {
     await new Promise(r => setTimeout(r, 500));
     removeTyping();
@@ -2369,9 +2224,12 @@ async function callAPI(userText) {
     return;
   }
 
+  // ── Try local fast response first ──
   const localReply = offlineAI(userText || '');
+
+  // If local AI understood — use it (faster, no API needed)
   if (localReply !== '__404__') {
-    await new Promise(r => setTimeout(r, 350 + Math.random()*200));
+    await new Promise(r => setTimeout(r, 400 + Math.random()*300));
     removeTyping();
     messages.push({role:'assistant', content: localReply});
     appendMsg('ai', localReply, null, false);
@@ -2381,43 +2239,71 @@ async function callAPI(userText) {
     return;
   }
 
-  // Unknown topic → Wikipedia with Thinking Animation
-  const thinkInterval = runThinkingAnimation();
+  // ── Local didn't understand → Use Anthropic API with Web Search ──
+  updateTypingLabel('🔍 Web search kar rahi hoon...');
 
   try {
-    const wikiQuery = buildWikiQuery(userText || '');
-    const wikiResult = await searchWikipedia(wikiQuery);
-    clearInterval(thinkInterval);
-    await new Promise(r => setTimeout(r, 400));
+    const currentMode = aiMode || 'normal';
+    const systemWithMode = NENA_SYSTEM + `\n\nCurrent mode: ${currentMode}`;
+
+    // Build clean message history (last 10 turns)
+    const historyMsgs = messages.slice(-10).map(m => ({
+      role: m.role === 'assistant' ? 'assistant' : 'user',
+      content: typeof m.content === 'string' ? m.content : JSON.stringify(m.content)
+    }));
+
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemWithMode,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        messages: historyMsgs
+      })
+    });
+
     removeTyping();
 
-    const reply = formatWikiReply(wikiResult);
-    if (reply === '__404__') {
-      // Wikipedia bhi nahi mila → smart fallback instead of 404 card
-      const fallback = buildSmartFallback(userText || '');
-      messages.push({role:'assistant', content: fallback});
-      appendMsg('ai', fallback, null, false);
-      if (voiceMode) speakText(fallback);
-    } else {
-      messages.push({role:'assistant', content: reply});
-      appendMsg('ai', reply, null, false);
-      if (voiceMode) speakText(reply);
-      showToast('📚 Wikipedia se jawab mila! ✨');
+    if (!response.ok) {
+      const errData = await response.json().catch(()=>({}));
+      throw new Error(errData.error?.message || 'API Error ' + response.status);
     }
+
+    const data = await response.json();
+
+    // Extract all text from content blocks
+    let reply = '';
+    if (data.content && Array.isArray(data.content)) {
+      reply = data.content
+        .filter(b => b.type === 'text')
+        .map(b => b.text)
+        .join('\n')
+        .trim();
+    }
+
+    if (!reply) reply = '__404__';
+
+    messages.push({role:'assistant', content: reply === '__404__' ? '(samajh nahi aayi)' : reply});
+    appendMsg('ai', reply, null, false);
+    if (voiceMode && reply !== '__404__') speakText(reply);
+
   } catch(err) {
-    clearInterval(thinkInterval);
     removeTyping();
-    // Network error → smart fallback
-    const fallback = buildSmartFallback(userText || '');
-    messages.push({role:'assistant', content: fallback});
-    appendMsg('ai', fallback, null, false);
-    if (voiceMode) speakText(fallback);
+    console.error('API Error:', err);
+
+    // Show error toast + 404 card
+    showToast('⚠️ ' + (err.message || 'Connection error'));
+    messages.push({role:'assistant', content: '(404)'});
+    appendMsg('ai', '__404__', null, false);
   }
 
   isLoading = false;
   sendBtn.disabled = false;
   if (!voiceMode) userInput.focus();
 }
+
 // ══════════════════════════════════════
 // SEND MESSAGE
 // ══════════════════════════════════════
@@ -2503,8 +2389,7 @@ const MOCK_ACCOUNTS = [
 ];
 
 function checkLogin() {
-  const ls = document.getElementById('loginScreen');
-  if(ls) ls.classList.add('hidden');
+  document.getElementById('loginScreen').classList.add('hidden');
   updateUserUI();
 }
 
@@ -2532,7 +2417,6 @@ function updateUserUI() {
 
 function showAccountPicker() {
   const list = document.getElementById('accountList');
-  if(!list) { showToast('⚠️ Account picker unavailable'); return; }
   list.innerHTML = '';
   MOCK_ACCOUNTS.forEach(acc => {
     const item = document.createElement('div');
@@ -2546,28 +2430,27 @@ function showAccountPicker() {
     item.onclick = () => loginWithAccount(acc);
     list.appendChild(item);
   });
-  const ap1=document.getElementById('accountPicker'); if(ap1) ap1.classList.remove('hidden');
+  document.getElementById('accountPicker').classList.remove('hidden');
 }
 
 function loginWithAccount(acc) {
   currentUser = {...acc};
   localStorage.setItem('nena_user', JSON.stringify(currentUser));
-  const ap2=document.getElementById('accountPicker'); if(ap2) ap2.classList.add('hidden');
-  const ls2=document.getElementById('loginScreen'); if(ls2) ls2.classList.add('hidden');
+  document.getElementById('accountPicker').classList.add('hidden');
+  document.getElementById('loginScreen').classList.add('hidden');
   updateUserUI();
   showToast('✅ Welcome ' + acc.name + '! 💕');
 }
 
 function loginWithEmail() {
-  const leEl = document.getElementById('loginEmail'); if(!leEl) return;
-  const email = leEl.value.trim();
+  const email = document.getElementById('loginEmail').value.trim();
   if(!email || !email.includes('@')) { showToast('⚠️ सही email डालें'); return; }
   const name = email.split('@')[0];
   loginWithAccount({name, email, color: '#2563eb'});
 }
 
 function addNewAccount() {
-  const ap3=document.getElementById('accountPicker'); if(ap3) ap3.classList.add('hidden');
+  document.getElementById('accountPicker').classList.add('hidden');
   showToast('📧 नया खाता जोड़ें — Email डालें');
 }
 
@@ -2577,28 +2460,27 @@ function addNewAccount() {
 function openSettings() {
   closeSidebar();
   updateUserUI();
-  const ss1=document.getElementById('settingsScreen'); if(ss1) ss1.classList.remove('hidden');
+  document.getElementById('settingsScreen').classList.remove('hidden');
 }
 function closeSettings() {
-  const ss=document.getElementById('settingsScreen'); if(ss) ss.classList.add('hidden');
+  document.getElementById('settingsScreen').classList.add('hidden');
 }
 function toggleHaptic(row) {
   const btn = document.getElementById('hapticToggle');
-  if(!btn) return;
   btn.classList.toggle('off');
   showToast(btn.classList.contains('off') ? '📳 Haptic OFF' : '📳 Haptic ON');
 }
 function showLogoutConfirm() {
-  gel('logoutConfirm').classList.remove('hidden');
+  document.getElementById('logoutConfirm').classList.remove('hidden');
 }
 function doLogout() {
-  const lc=document.getElementById('logoutConfirm'); if(lc) lc.classList.add('hidden');
-  const ss2=document.getElementById('settingsScreen'); if(ss2) ss2.classList.add('hidden');
+  document.getElementById('logoutConfirm').classList.add('hidden');
+  document.getElementById('settingsScreen').classList.add('hidden');
   currentUser = null;
   localStorage.removeItem('nena_user');
   showToast('👋 Logged out!');
   setTimeout(() => {
-    const ls3=document.getElementById('loginScreen'); if(ls3) ls3.classList.remove('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
   }, 500);
 }
 
@@ -2606,17 +2488,17 @@ function doLogout() {
 // PROFILE
 // ══════════════════════════════════════
 function openProfile() {
-  const ss3=document.getElementById('settingsScreen'); if(ss3) ss3.classList.add('hidden');
+  document.getElementById('settingsScreen').classList.add('hidden');
   updateUserUI();
-  gel('profileScreen').classList.remove('hidden');
+  document.getElementById('profileScreen').classList.remove('hidden');
 }
 function closeProfile() {
-  const ps=document.getElementById('profileScreen'); if(ps) ps.classList.add('hidden');
-  const ss4=document.getElementById('settingsScreen'); if(ss4) ss4.classList.remove('hidden');
+  document.getElementById('profileScreen').classList.add('hidden');
+  document.getElementById('settingsScreen').classList.remove('hidden');
 }
 function profileChanged() {
-  gel('profileSaveBtn').classList.add('active');
-  gel('prefSaveBtn').classList.add('active');
+  document.getElementById('profileSaveBtn').classList.add('active');
+  document.getElementById('prefSaveBtn').classList.add('active');
 }
 function saveProfile() {
   const name = document.getElementById('profileName').value.trim();
@@ -2705,8 +2587,8 @@ window.addEventListener('DOMContentLoaded', () => {
 let vsAnimId=null,vsFrame=0,vsPaused=false,vsVoiceOn=true,vsDrawFn=null;
 let vsCurrentStyle='romantic',vsSubtitleLines=[],vsSubtitleIdx=0,vsSubtitleTimer=null,vsCurrentScript='';
 
-function openVideoStudio(){gel('vstudioScreen').classList.remove('hidden');}
-function closeVideoStudio(){gel('vstudioScreen').classList.add('hidden');vsStopAll();}
+function openVideoStudio(){document.getElementById('vstudioScreen').classList.remove('hidden');}
+function closeVideoStudio(){document.getElementById('vstudioScreen').classList.add('hidden');vsStopAll();}
 
 function vsSelectStyle(el){
   document.querySelectorAll('.vstudio-chip').forEach(c=>c.classList.remove('active'));
