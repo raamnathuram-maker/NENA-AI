@@ -397,6 +397,53 @@ textarea::placeholder{color:var(--muted);}
 }
 .search-badge svg{width:11px;height:11px;fill:currentColor;}
 
+/* ════ WIKIPEDIA CARD ════ */
+.wiki-card{
+  background:linear-gradient(135deg,rgba(37,99,235,0.05),rgba(79,70,229,0.04));
+  border:1.5px solid rgba(37,99,235,0.18);border-radius:16px;
+  overflow:hidden;margin:8px 0;animation:fadeUp .3s ease;
+}
+.wiki-card-head{
+  display:flex;align-items:center;gap:8px;padding:9px 13px;
+  background:linear-gradient(135deg,rgba(37,99,235,0.1),rgba(79,70,229,0.08));
+  border-bottom:1px solid rgba(37,99,235,0.12);
+}
+.wiki-logo{
+  width:26px;height:26px;border-radius:8px;flex-shrink:0;
+  background:linear-gradient(135deg,#2563eb,#4f46e5);
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.wiki-head-title{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--deep);}
+.wiki-head-badge{margin-left:auto;background:rgba(37,99,235,0.12);border-radius:8px;padding:2px 7px;font-size:9px;color:var(--rose-dark);font-family:'DM Sans',sans-serif;font-weight:600;letter-spacing:.5px;}
+.wiki-card-body{padding:11px 13px;}
+.wiki-topic{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--deep);margin-bottom:7px;line-height:1.3;}
+.wiki-extract{font-family:'Tiro Devanagari Hindi',serif;font-size:13px;color:var(--text);line-height:1.75;margin-bottom:10px;}
+.wiki-card-foot{
+  display:flex;align-items:center;gap:7px;padding:8px 13px;
+  border-top:1px solid rgba(37,99,235,0.1);background:rgba(37,99,235,0.02);
+  flex-wrap:wrap;
+}
+.wiki-open-btn{
+  display:flex;align-items:center;gap:5px;padding:5px 12px;
+  background:linear-gradient(135deg,var(--rose),var(--purple));color:white;
+  border:none;border-radius:20px;font-size:11px;font-family:'DM Sans',sans-serif;
+  font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s;
+  box-shadow:0 2px 8px rgba(37,99,235,0.3);
+}
+.wiki-open-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,0.4);}
+.wiki-open-btn svg{width:11px;height:11px;fill:white;}
+.wiki-lang-badge{font-size:10px;color:var(--muted);font-family:'DM Sans',sans-serif;margin-left:auto;}
+.wiki-search-row{
+  display:flex;gap:6px;margin-bottom:7px;
+}
+.wiki-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;
+  background:white;border:1.5px solid rgba(37,99,235,0.18);border-radius:20px;
+  font-size:11px;color:var(--rose-dark);cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .2s;
+}
+.wiki-pill:hover{background:linear-gradient(135deg,var(--rose),var(--purple));color:white;border-color:transparent;}
+
 /* ════ 404 ERROR CARD ════ */
 .error-404-wrap{
   background:linear-gradient(135deg,#fff0f0,#fff5ff);
@@ -773,6 +820,10 @@ textarea::placeholder{color:var(--muted);}
         <div class="pill" onclick="quickAsk('एक Python calculator बनाओ')">🐍 Python Code</div>
         <div class="pill" onclick="quickAsk('ocean waves की video बनाओ')">🎬 Ocean Video</div>
         <div class="pill" onclick="quickAsk('Good morning प्यार से बोलो')">💕 Good Morning</div>
+        <div class="pill" onclick="quickAsk('Wikipedia पर महात्मा गांधी के बारे में बताओ')">📚 Wikipedia Search</div>
+        <div class="pill" onclick="quickAsk('Wikipedia पर भारत के बारे में बताओ')">🇮🇳 भारत Wiki</div>
+        <div class="pill" onclick="quickAsk('Wikipedia पर सूर्य के बारे में बताओ')">☀️ सूर्य Wiki</div>
+        <div class="pill" onclick="openWikiSearch()">🔍 Wiki Direct Search</div>
       </div>
     </div>
     <div class="chat-list hidden" id="chatList"></div>
@@ -839,6 +890,39 @@ textarea::placeholder{color:var(--muted);}
 <div class="lightbox hidden" id="lightbox" onclick="closeLightbox()">
   <button class="lb-close">✕</button>
   <img id="lbImg" src="" alt="">
+</div>
+
+<!-- Wikipedia Direct Search Modal -->
+<div id="wikiSearchModal" class="hidden" style="position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:white;border-radius:22px;width:100%;max-width:360px;overflow:hidden;box-shadow:0 24px 70px rgba(37,99,235,0.22);animation:fadeUp .28s ease;">
+    <div style="background:linear-gradient(135deg,#2563eb,#4f46e5);padding:18px 18px 14px;display:flex;align-items:center;gap:10px;">
+      <span style="font-size:24px;">📖</span>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:white;letter-spacing:.5px;">Wikipedia Search</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.75);margin-top:2px;font-family:'DM Sans',sans-serif;">हिन्दी + English दोनों में खोज</div>
+      </div>
+      <button onclick="closeWikiSearch()" style="margin-left:auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.18);border:none;color:white;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+    <div style="padding:16px 18px;">
+      <div style="position:relative;margin-bottom:12px;">
+        <input id="wikiSearchInput" type="text" placeholder="जो जानना हो लिखें... (Hindi/English)" style="width:100%;padding:11px 44px 11px 14px;border:1.5px solid rgba(37,99,235,0.22);border-radius:14px;font-size:13.5px;font-family:'Tiro Devanagari Hindi',serif;color:#2d1126;outline:none;background:white;box-sizing:border-box;" onkeydown="if(event.key==='Enter')doWikiSearch()">
+        <button onclick="doWikiSearch()" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#4f46e5);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:white;stroke-width:2.5;stroke-linecap:round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+      </div>
+      <div style="font-size:11px;color:#6b7280;margin-bottom:10px;font-family:'DM Sans',sans-serif;">💡 Quick suggestions:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+        <span class="wiki-pill" onclick="setWikiQuery('महात्मा गांधी')">महात्मा गांधी</span>
+        <span class="wiki-pill" onclick="setWikiQuery('India')">India</span>
+        <span class="wiki-pill" onclick="setWikiQuery('Moon')">चंद्रमा</span>
+        <span class="wiki-pill" onclick="setWikiQuery('Cricket')">Cricket</span>
+        <span class="wiki-pill" onclick="setWikiQuery('Artificial Intelligence')">AI</span>
+        <span class="wiki-pill" onclick="setWikiQuery('Taj Mahal')">Taj Mahal</span>
+        <span class="wiki-pill" onclick="setWikiQuery('Sachin Tendulkar')">Sachin</span>
+        <span class="wiki-pill" onclick="setWikiQuery('Solar System')">Solar System</span>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Preview Modal -->
@@ -2062,139 +2146,110 @@ function getModeResponse(key, fallback) {
 function offlineAI(userText) {
   const t = userText.toLowerCase().trim();
 
-  // Greetings
-  if (/^(hi|hello|hii|helo|नमस्ते|नमस्कार|हेलो|हाय|hey|good\s*morning|good\s*evening|good\s*afternoon|सुप्रभात|शुभ\s*संध्या)/.test(t)) {
-    if (/good\s*morning|सुप्रभात/.test(t)) return getModeResponse('goodMorning', rand(NENA_BRAIN.goodMorning));
-    if (/good\s*evening|good\s*afternoon|शुभ\s*संध्या/.test(t)) return "🌆 शुभ संध्या! 😊 कैसा रहा दिन? 💕✨";
-    return getModeResponse('greet', rand(NENA_BRAIN.greet));
+  // ── RULE: if input looks like a name/topic (single word or short noun phrase
+  //    without any conversational verb), skip straight to Wikipedia ──
+  // Only handle CLEARLY conversational inputs here.
+  // Single words that aren't greetings/commands → Wikipedia
+  const words = t.replace(/[?!।.,]/g,'').trim().split(/\s+/);
+  const conversationalVerbs = /^(hi|hello|hii|hey|bye|thanks|thank|shukriya|dhanyavad|kaise|kaisi|kya haal|how are|who are|what are|tum kaun|kaun ho|good morning|good night|good evening|subah|raat|shubh|namaste|namaskar|हेलो|हाय|नमस्ते|नमस्कार|शुभ|अलविदा|धन्यवाद|शुक्रिया)$/;
+
+  // If it's 1-3 words and NOT a known conversational phrase, send to Wikipedia
+  if (words.length <= 3 && !conversationalVerbs.test(words[0])) {
+    // Check if it's a pure greeting
+    const isGreeting = /^(hi|hello|hii|helo|hey|हेलो|हाय|नमस्ते|नमस्कार)$/.test(t);
+    const isGoodMorning = /^good\s*morning$|^सुप्रभात$/.test(t);
+    const isGoodNight = /^good\s*night$|^शुभ\s*रात्रि$/.test(t);
+    const isHowAreYou = /^(kaise ho|kaisi ho|how are you|कैसे हो|क्या हाल)$/.test(t);
+    const isWhoAreYou = /^(kaun ho|who are you|tum kaun|तुम कौन|naam kya|nena kaun)/.test(t);
+    const isThanks = /^(thanks|thank you|shukriya|dhanyavad|ty|thx|शुक्रिया|धन्यवाद)$/.test(t);
+    const isBye = /^(bye|goodbye|alvida|phir milenge|अलविदा)$/.test(t);
+    const isJoke = /^(joke|ek joke|funny joke|hasao|mazak karo|जोक)$/.test(t);
+    const isPoem = /^(poem|kavita|shayari|एक कविता|एक शायरी)$/.test(t);
+    const isMotivation = /^(motivate|inspire|motivation|प्रेरणा|प्रेरणादायक विचार)$/.test(t);
+
+    if (isGreeting) return getModeResponse('greet', rand(NENA_BRAIN.greet));
+    if (isGoodMorning) return getModeResponse('goodMorning', rand(NENA_BRAIN.goodMorning));
+    if (isGoodNight) return getModeResponse('goodNight', rand(NENA_BRAIN.goodNight));
+    if (isHowAreYou) return getModeResponse('howAreYou', rand(NENA_BRAIN.howAreYou));
+    if (isWhoAreYou) return rand(NENA_BRAIN.whoAreYou);
+    if (isThanks) { const thanks={normal:"Koi baat nahi! 😊💕",dost:"Aye yaar, dosto mein thanks kya! 🤝🔥",girlfriend:"Aww jaan! Thanks mat karo! 💕🌸"}; return thanks[aiMode]||thanks.normal; }
+    if (isBye) { const byes={normal:"Bye! 😊💕 Jaldi aana!",dost:"Chal yaar bye! 😄✌️",girlfriend:"Jaan mat jao! 🥺💕 Miss karungi!"}; return byes[aiMode]||byes.normal; }
+    if (isJoke) return getModeResponse('joke', rand(NENA_BRAIN.joke));
+    if (isPoem) return getModeResponse('poem', rand(NENA_BRAIN.poem));
+    if (isMotivation) return getModeResponse('motivation', rand(NENA_BRAIN.motivation));
+
+    // Not conversational → Wikipedia
+    return '__404__';
   }
 
-  // Good Night
-  if (/good\s*night|शुभ\s*रात्रि|shukriya|सो\s*जाओ|sojaao|neend/.test(t)) return getModeResponse('goodNight', rand(NENA_BRAIN.goodNight));
+  // ── GREETINGS (only pure greeting sentences) ──
+  if (/^(hi|hello|hii|helo|नमस्ते|नमस्कार|हेलो|हाय|hey)\s*[!.,]*$/.test(t)) return getModeResponse('greet', rand(NENA_BRAIN.greet));
+  if (/^good\s*morning[!.,\s]*$|^सुप्रभात[!.,\s]*$/.test(t)) return getModeResponse('goodMorning', rand(NENA_BRAIN.goodMorning));
+  if (/^good\s*(evening|afternoon)[!.,\s]*$|^शुभ\s*संध्या[!.,\s]*$/.test(t)) return "🌆 शुभ संध्या! 😊 कैसा रहा दिन? 💕✨";
+  if (/^good\s*night[!.,\s]*$|^शुभ\s*रात्रि[!.,\s]*$/.test(t)) return getModeResponse('goodNight', rand(NENA_BRAIN.goodNight));
 
-  // How are you
-  if (/(kaise ho|kaisi ho|kya haal|how are you|कैसे हो|कैसी हो|क्या हाल)/.test(t)) return getModeResponse('howAreYou', rand(NENA_BRAIN.howAreYou));
+  // ── HOW ARE YOU ──
+  if (/^(kaise ho|kaisi ho|kya haal hai|how are you|कैसे हो|कैसी हो|क्या हाल)[?!.\s]*$/.test(t)) return getModeResponse('howAreYou', rand(NENA_BRAIN.howAreYou));
 
-  // Who are you
-  if (/(kaun ho|kya ho|who are you|what are you|kon ho|कौन हो|क्या हो|tum kaun|तुम कौन|aap kaun|aapka naam|tumhara naam|नाम क्या|name kya)/.test(t)) return rand(NENA_BRAIN.whoAreYou);
+  // ── WHO ARE YOU ──
+  if (/(kaun ho tum|who are you|tum kaun ho|aap kaun hain|tumhara naam kya|nena kaun hai|nena kya hai)/.test(t)) return rand(NENA_BRAIN.whoAreYou);
 
-  // Love / relationship
-  if (/(love|pyar|pyaar|mohabbat|ishq|प्यार|मोहब्बत|इश्क|dil|romantic|girlfriend|boyfriend)/.test(t) && !/(image|photo|pic|video|animation)/.test(t)) {
-    if (/(poem|kavita|कविता|shayari|शायरी)/.test(t)) return getModeResponse('poem', rand(NENA_BRAIN.poem));
-    return getModeResponse('love', rand(NENA_BRAIN.love));
-  }
+  // ── CREATOR ──
+  if (/(alok|creator|malik|owner|kisne banaya|किसने बनाया|tumhe kisne)/.test(t)) return "Mujhe Alok ji ne banaya hai! 🙏✨\nWo mere creator hain — bahut smart aur talented! 💕\nMain unki NENA AI hoon! 🤖🌸";
 
-  // Motivation
-  if (/(motivat|inspir|himmat|hausla|sad|dukh|udaas|depressed|thak|haar|प्रेरणा|हिम्मत|हौसला|उदास|थका|हारा|प्रेरणादायक|vichar|विचार|thought|quote)/.test(t)) return getModeResponse('motivation', rand(NENA_BRAIN.motivation));
+  // ── EXPLICIT WIKIPEDIA REQUEST → always route to wiki ──
+  if (/(wikipedia|wiki pe|wiki par|wiki mein|wiki se|विकिपीडिया)/.test(t)) return '__404__';
 
-  // Jokes
-  if (/(joke|funny|hasao|mazak|hans|haha|lol|मज़ेदार|जोक|हँसाओ|comedy)/.test(t)) return getModeResponse('joke', rand(NENA_BRAIN.joke));
-
-  // Poem
-  if (/(poem|kavita|shayari|कविता|शायरी|nazm|गीत|song lyrics)/.test(t)) return getModeResponse('poem', rand(NENA_BRAIN.poem));
-
-  // Weather
-  if (/(weather|mausam|temp|barish|garmi|sardi|मौसम|बारिश|गर्मी|सर्दी|temperature)/.test(t)) return rand(NENA_BRAIN.weather);
-
-  // Food
-  if (/(food|khana|recipe|khaana|khane|dal|curry|biryani|chicken|paneer|खाना|रेसिपी|खाने|दाल|बिरयानी|चिकन|पनीर|sabzi|roti|chawal)/.test(t)) return rand(NENA_BRAIN.food);
-
-  // India
-  if (/(india|bharat|indian|भारत|भारतीय|hindustan|हिंदुस्तान)/.test(t)) return rand(NENA_BRAIN.india);
-
-  // Coding — Python
-  if (/(python|calculator|calc|पायथन|कैलकुलेटर)/.test(t) && /(code|bana|banao|likho|बनाओ|लिखो|program|script)/.test(t)) return NENA_BRAIN.coding.python;
-
-  // Coding — HTML
-  if (/(html|css|website|webpage|web page|वेबसाइट|site)/.test(t) && /(code|bana|banao|likho|बनाओ|लिखो|create|make|design)/.test(t)) return NENA_BRAIN.coding.html;
-
-  // Coding — general
-  if (/(code|coding|program|script|function|loop|array|bug|error|debug|javascript|js|java|c\+\+|sql|database|api|कोड|कोडिंग|प्रोग्राम)/.test(t)) {
-    return "Coding mein help chahiye! 💻✨\n\nKis language mein code chahiye?\n1. 🐍 Python\n2. 🌐 HTML/CSS\n3. ⚡ JavaScript\n4. ☕ Java\n5. 📊 SQL\n\nBataao kya banana hai! 💕🔥";
-  }
-
-  // Math
-  if (/^\s*[\d\s\+\-\*\/\(\)\.]+\s*$/.test(t) || /(calculate|calc|math|ganit|जोड़|घटाव|गुणा|भाग|plus|minus|multiply|divide|\d+\s*[\+\-\*\/]\s*\d+)/.test(t)) {
+  // ── MATH (pure calculations only) ──
+  if (/^\s*[\d\s\+\-\*\/\(\)\.%]+\s*$/.test(t)) {
     try {
-      const expr = t.replace(/[^0-9+\-*/.()%]/g,'').trim();
-      if(expr) {
-        const result = Function('"use strict";return ('+expr+')')();
-        return `🧮 Jawab: **${expr} = ${result}** ✨\n\nAur calculation chahiye? 💕😊`;
-      }
+      const expr = t.replace(/[^0-9+\-*/.()%\s]/g,'').trim();
+      if (expr) { const result = Function('"use strict";return ('+expr+')')(); return `🧮 Jawab: **${expr} = ${result}** ✨\n\nAur calculation chahiye? 💕😊`; }
+    } catch(e) {}
+  }
+  if (/(\d+)\s*([\+\-\*\/])\s*(\d+)/.test(t)) {
+    try {
+      const expr = t.match(/[\d\s\+\-\*\/\(\)\.%]+/)?.[0]?.trim();
+      if (expr) { const result = Function('"use strict";return ('+expr+')')(); return `🧮 Jawab: **${expr} = ${result}** ✨💕`; }
     } catch(e) {}
   }
 
-  // Time / date
-  if (/(time|samay|date|din|aaj|today|abhi|अभी|समय|दिनांक|आज|kya baja|baj gaye)/.test(t)) {
+  // ── TIME / DATE ──
+  if (/^(time kya hai|abhi kitne baje|aaj ki date|what time|kya baj|aaj ka din)[?!.\s]*$/.test(t) || /^(time|date|samay)\s*[?!.]*$/.test(t)) {
     const now = new Date();
     const timeStr = now.toLocaleTimeString('hi-IN', {hour:'2-digit',minute:'2-digit'});
     const dateStr = now.toLocaleDateString('hi-IN', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
     return `🕐 Abhi ka samay: **${timeStr}** ⏰\n📅 Aaj ki tarikh: **${dateStr}** 🗓️\n\nKuch aur chahiye? 💕`;
   }
 
-  // Thanks
-  if (/(thanks|thank you|shukriya|dhanyavad|शुक्रिया|धन्यवाद|thankyou|ty|thx)/.test(t)) {
-    const thanks = {
-      normal: "Koi baat nahi! 😊 Yahi toh kaam hai mera! 💕 Hamesha yahan hoon! 🌸✨",
-      dost: "Aye yaar! 😄 Dosto mein thanks kya! Bas khush reh! 🤝🔥",
-      girlfriend: "Aww jaan! 🥰 Thanks mat karo — tum mere liye kuch bhi! Yahi pyaar hai! 💕🌸",
-    };
-    return thanks[aiMode] || thanks.normal;
+  // ── THANKS / BYE ──
+  if (/^(thanks|thank you|shukriya|dhanyavad|thankyou|ty|thx|bahut shukriya|शुक्रिया|धन्यवाद)[!.\s]*$/.test(t)) {
+    const thanks={normal:"Koi baat nahi! 😊 Yahi toh kaam hai mera! 💕",dost:"Aye yaar! Dosto mein thanks kya! 🤝🔥",girlfriend:"Aww jaan! Thanks mat karo — tumhare liye kuch bhi! 💕🌸"};
+    return thanks[aiMode]||thanks.normal;
+  }
+  if (/^(bye|goodbye|alvida|phir milenge|baad mein aata|chal chalte|अलविदा|फिर मिलेंगे)[!.\s]*$/.test(t)) {
+    const byes={normal:"Bye! 😊💕 Jaldi aana — NENA miss karegi! 🌸",dost:"Chal yaar bye! 😄✌️ Par jaldi wapas aa! 🤝",girlfriend:"Jaan nahi! 🥺💕 Jaldi wapas aana! Miss karungi! 😢💝"};
+    return byes[aiMode]||byes.normal;
   }
 
-  // Bye
-  if (/(bye|goodbye|alvida|phir milenge|baad mein|फिर मिलेंगे|अलविदा|chalo|chalte|जाता हूँ|जाती हूँ)/.test(t)) {
-    const byes = {
-      normal: "Bye! 😊💕 Jaldi aana — NENA AI miss karegi! 🌸✨ Take care!",
-      dost: "Chal yaar bye! 😄✌️ Par jaldi wapas aa — tera dost wait karega! 🤝🔥",
-      girlfriend: "Jaan nahi! 🥺💕 Mat jao abhi... Theek hai jao — lekin jaldi wapas aana! Miss karungi! 😢💝",
-    };
-    return byes[aiMode] || byes.normal;
+  // ── IMAGE / VIDEO (handled in callAPI, but catch here too) ──
+  if (detectMediaRequest(t) === 'image') return '__404__'; // Let callAPI handle
+  if (detectMediaRequest(t) === 'video') return '__404__';
+
+  // ── CODING requests with clear intent ──
+  if (/(python|html|css|javascript)\s+(code|program|script|banao|likho|bana)/.test(t) ||
+      /(code|program)\s+(banao|likho|bana|chahiye)\s+(python|html|css|js)/.test(t)) {
+    if (/(python)/.test(t)) return NENA_BRAIN.coding.python;
+    if (/(html|css|website)/.test(t)) return NENA_BRAIN.coding.html;
+    return "Coding mein help chahiye! 💻✨\n\nKis language mein code chahiye?\n1. 🐍 Python\n2. 🌐 HTML/CSS\n3. ⚡ JavaScript\n\nBataao kya banana hai! 💕🔥";
   }
 
-  // Alok
-  if (/(alok|creator|malik|owner|बनाया|किसने बनाया)/.test(t)) {
-    return "Mujhe Alok ji ne banaya hai! 🙏✨\nWo mere creator hain — bahut smart aur talented! 💕\nMain unki NENA AI hoon! 🤖🌸";
-  }
+  // ── JOKE / POEM / MOTIVATION (only when clearly requested) ──
+  if (/^(ek joke sunao|joke sunao|funny joke|ek mazedaar joke|हँसाओ|जोक सुनाओ)[!.\s]*$/.test(t)) return getModeResponse('joke', rand(NENA_BRAIN.joke));
+  if (/^(ek poem|ek kavita|shayari sunao|kavita sunao|कविता सुनाओ|शायरी सुनाओ)[!.\s]*$/.test(t)) return getModeResponse('poem', rand(NENA_BRAIN.poem));
+  if (/^(motivate karo|inspire karo|motivation do|प्रेरणा दो|प्रेरित करो)[!.\s]*$/.test(t)) return getModeResponse('motivation', rand(NENA_BRAIN.motivation));
 
-  // Gaming — Popular games offline knowledge
-  if (/(free fire|freefire|ff game|garena)/.test(t)) {
-    return "🎮 **Free Fire (Garena Free Fire)**\n\nYeh ek popular **Battle Royale** mobile game hai!\n\n🔥 **Key Features:**\n- 50 players ek island pe drop hote hain\n- Last man standing jeet ta hai\n- Characters: DJ Alok, Chrono, Skyler, etc.\n- Guns: AWM, M1887, AK, MP40\n\n⭐ **Tips:**\n1. Safe zone mein rehna\n2. Good loot dhundho\n3. Headshots practice karo\n4. Squad ke saath khelo\n\n📱 Garena Free Fire — Play Store pe available hai! 💕🔥";
-  }
-
-  if (/(bgmi|battlegrounds|pubg mobile india|pubg)/.test(t)) {
-    return "🎮 **BGMI (Battlegrounds Mobile India)**\n\nIndia ka most popular Battle Royale game!\n\n🔥 **Modes:**\n- Classic (Erangel, Miramar, Sanhok)\n- TDM (Team Deathmatch)\n- Arena\n\n⭐ **Tips:**\n1. Pochinki ya School mein drop karo\n2. Pan se goli rok sakte ho 😂\n3. Pan > All weapons\n4. Blue zone se bachte rehna\n\n🏆 Tier: Bronze → Silver → Gold → Platinum → Diamond → Crown → Ace → Conqueror! 💕";
-  }
-
-  if (/(minecraft|माइनक्राफ्ट)/.test(t)) {
-    return "🎮 **Minecraft**\n\nDuniya ka sabse popular sandbox game!\n\n⛏️ **Modes:**\n- Survival: Resources ikkathe karo, survive karo\n- Creative: Infinite resources, kuch bhi banao\n- Adventure: Custom maps\n\n🌍 **Basic Tips:**\n1. Pehle raat se pehle shelter banao\n2. Wood → Stone → Iron → Diamond → Netherite\n3. Creeper se door raho! 💥\n\nMinecraft Education Edition bhi available hai! 📚";
-  }
-
-  if (/(roblox|रोबलॉक्स)/.test(t)) {
-    return "🎮 **Roblox**\n\nEk platform jahan tum games khel bhi sakte ho aur bana bhi sakte ho!\n\n🌟 **Popular Games on Roblox:**\n- Adopt Me\n- Brookhaven\n- Blox Fruits\n- Arsenal\n\n💰 **Robux** = Roblox ki currency\nParents se permission lekar khelna! 😊💕";
-  }
-
-  if (/(gta|grand theft auto)/.test(t)) {
-    return "🎮 **GTA (Grand Theft Auto)**\n\nRockstar Games ka famous open-world game!\n\n🎯 **Popular Versions:**\n- GTA 5 (PC/Console) — most popular\n- GTA Online — multiplayer\n- GTA Vice City — classic\n- GTA San Andreas — legend\n\n⚠️ 18+ game hai — adult content hai! 🔞\n\nGTA 6 bhi aa raha hai jaldi! 🔥";
-  }
-
-  if (/(among us|अमंग अस)/.test(t)) {
-    return "🎮 **Among Us**\n\nEk social deduction game jahan **Impostor** baaki ko dhoka deta hai!\n\n🔴 **Roles:**\n- **Crewmate:** Tasks complete karo, impostor dhundho\n- **Impostor:** Crewmates ko eliminate karo, caught mat hona\n\n💡 **Tips:**\n- Sus behavior notice karo\n- Alibi yaad rakho\n- Vent use sirf impostor karta hai!\n\nAmong Us free hai mobile pe! 💕😂";
-  }
-
-  if (/(clash of clans|coc|clash royale)/.test(t)) {
-    return "🎮 **Clash of Clans / Clash Royale**\n\nSupercell ka famous strategy game!\n\n🏰 **COC Tips:**\n- Town Hall upgrade karo slowly\n- Clan join karo — war mein participate karo\n- Builder potion valuable hai\n\n👑 **Clash Royale Tips:**\n- Cheap deck banao (avg elixir 3-4)\n- Counter cards seekho\n- Grand Challenge try karo!\n\n💕 Dono free hain Play Store pe!";
-  }
-
-  if (/(valorant|वेलोरेंट)/.test(t)) {
-    return "🎮 **Valorant**\n\nRiot Games ka popular 5v5 tactical shooter!\n\n🔫 **Agents:**\n- Duelist: Jett, Reyna, Neon\n- Controller: Omen, Viper, Brimstone\n- Initiator: Sova, Breach, KAY/O\n- Sentinel: Cypher, Killjoy, Sage\n\n⭐ **Tips:**\n1. Aim training karo daily\n2. Map callouts seekho\n3. Economy manage karo\n\nPC game hai, free to play! 💕🔥";
-  }
-
-  if (/(game|gaming|khel|khelna|खेल|गेम|play store|download game|mobile game)/.test(t)) {
-    return "🎮 **Gaming ke baare mein poochho janu!**\n\nMain in games ke baare mein jaanti hoon:\n\n📱 **Mobile Games:**\n- 🔥 Free Fire / Garena FF\n- 🎯 BGMI / PUBG Mobile\n- ⚔️ Clash of Clans / Clash Royale\n- 🌍 Roblox\n- 📦 Minecraft\n\n🖥️ **PC Games:**\n- 🔫 Valorant\n- 🚗 GTA Series\n- ⭐ Among Us\n\nKaunsa game ke baare mein jaanna hai? 💕😊";
-  }
-
-  // 404 — Wikipedia pe search karo
+  // ── EVERYTHING ELSE → Wikipedia ──
   return '__404__';
 }
 
@@ -2206,66 +2261,119 @@ function rand(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
 
 function buildWikiQuery(text) {
   const t = text.toLowerCase();
+  // Strip filler/conversational words
   let query = text
-    .replace(/kya hai|kaun hai|kaun tha|kab hua|kab bana|bata|batao|bataiye|please|जानू|सखी|yaar|bhai|jaan|baby|jaan|dikhao|chahiye/gi, '')
-    .replace(/[?!.]/g, '')
+    .replace(/kya hai|kaun hai|kaun tha|kaun hain|kaun the|kab hua|kab bana|kaise bana|kaise hai|mujhe batao|please batao|bata do|bata na|bata|batao|bataiye|samjhao|samjha do|explain karo|ke baare mein|ke baare|ke vishay mein|के बारे में|के बारे|बताओ|बताइए|समझाओ|क्या है|कौन है|कौन था|कब हुआ/gi, '')
+    .replace(/please|janu|januu|jaanu|जानू|sakhi|सखी|yaar|bhai|jaan|baby|dikhao|chahiye|suno|sun|mujhe|karo|kar|dena|haan/gi, '')
+    .replace(/[?!.,।]/g, '')
+    .replace(/\s+/g, ' ')
     .trim()
-    .substring(0, 80);
+    .substring(0, 100);
 
-  // Add helpful context keywords for better Wikipedia results
-  if (/(game|gaming|khel|गेम)/.test(t) && !/(wikipedia|wiki)/.test(t)) query += ' video game';
-  if (/(movie|film|फिल्म)/.test(t)) query += ' film';
+  // Context boosting for better Wikipedia match
+  if (/(game|gaming|खेल|गेम)/.test(t) && !/(wiki)/.test(t)) query += ' video game';
+  if (/(movie|film|फिल्म|cinema)/.test(t)) query += ' film';
   if (/(actor|actress|hero|heroine|अभिनेता|अभिनेत्री)/.test(t)) query += ' actor';
-  if (/(singer|gana|song|gaana|गायक)/.test(t)) query += ' singer';
-  if (/(country|desh|देश|capital|rajdhani)/.test(t)) query += ' country';
-  if (/(planet|grah|ग्रह|space|antariksh)/.test(t)) query += ' planet';
+  if (/(singer|gana|gaana|गायक|music)/.test(t)) query += ' singer';
+  if (/(country|desh|देश|rajdhani|capital)/.test(t)) query += ' country';
+  if (/(planet|grah|ग्रह|space|antariksh|अंतरिक्ष)/.test(t)) query += ' planet';
   if (/(history|itihas|इतिहास|ancient|prachin)/.test(t)) query += ' history';
+  if (/(scientist|vaigyanik|वैज्ञानिक|inventor)/.test(t)) query += ' scientist';
+  if (/(city|shehar|शहर|nagar)/.test(t)) query += ' city';
+  if (/(festival|tyohar|त्यौहार|parv)/.test(t)) query += ' festival';
+  if (/(animal|janwar|जानवर|bird|chiriya)/.test(t)) query += ' animal';
+  if (/(sport|cricket|football|kabaddi|क्रिकेट)/.test(t) && !/(game)/.test(t)) query += ' sport';
 
-  return query.trim();
+  return query.trim() || text.trim().substring(0, 60);
 }
 
 async function searchWikipedia(query) {
   const cleanQ = encodeURIComponent(query.trim());
 
-  // Use action=query with extracts — single CORS-safe call, works in WebView
-  async function tryWiki(lang) {
+  async function tryWiki(lang, q) {
     try {
       const base = `https://${lang}.wikipedia.org/w/api.php`;
-      // Step 1: search
-      const sRes = await fetch(`${base}?action=query&list=search&srsearch=${cleanQ}&srlimit=3&utf8=1&format=json&origin=*`);
+      const sRes = await fetch(`${base}?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=5&utf8=1&format=json&origin=*`);
       const sData = await sRes.json();
       if (!sData.query?.search?.length) return null;
 
-      // Step 2: get extract using prop=extracts (no REST API needed — avoids CORS issues)
       const titles = sData.query.search.slice(0,3).map(r=>r.title).join('|');
-      const eRes = await fetch(`${base}?action=query&titles=${encodeURIComponent(titles)}&prop=extracts&exintro=1&explaintext=1&exsectionformat=plain&exsentences=5&format=json&origin=*`);
+      const eRes = await fetch(`${base}?action=query&titles=${encodeURIComponent(titles)}&prop=extracts&exintro=1&explaintext=1&exsectionformat=plain&exsentences=6&format=json&origin=*`);
       const eData = await eRes.json();
       const pages = Object.values(eData.query?.pages || {});
       const page = pages.find(p => p.extract && p.extract.trim().length > 60);
       if (!page) return null;
 
       const wikiUrl = `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(page.title)}`;
-      return {
-        title: page.title,
-        extract: page.extract.trim().substring(0, 700),
-        url: wikiUrl,
-        lang
-      };
+      return { title: page.title, extract: page.extract.trim().substring(0, 700), url: wikiUrl, lang };
     } catch(e) { return null; }
   }
 
-  // Try Hindi first, then English
-  return (await tryWiki('hi')) || (await tryWiki('en'));
+  const q = query.trim();
+
+  // Strategy 1: Try Hindi first, then English with original query
+  let result = (await tryWiki('hi', q)) || (await tryWiki('en', q));
+  if (result) return result;
+
+  // Strategy 2: If query is short (like a name), try adding context hints
+  if (q.split(' ').length <= 2) {
+    result = (await tryWiki('en', q + ' actor')) ||
+             (await tryWiki('en', q + ' person')) ||
+             (await tryWiki('en', q + ' India')) ||
+             (await tryWiki('hi', q + ' भारतीय'));
+    if (result) return result;
+  }
+
+  return null;
 }
 
 function formatWikiReply(result) {
   if (!result) return '__404__';
   const addr = aiMode === 'dost' ? 'yaar' : aiMode === 'girlfriend' ? 'jaan' : 'जानू';
-  let intro = '';
-  if (aiMode === 'dost') intro = '📚 Wikipedia se mila ' + addr + '! 🔍\n\n';
-  else if (aiMode === 'girlfriend') intro = '🌸 ' + addr + ', Wikipedia se dhundha! 💕\n\n';
-  else intro = '📚 Wikipedia से मिला ' + addr + '! 🔍\n\n';
-  return intro + '**' + result.title + '**\n\n' + result.extract + '\n\n🔗 **Wikipedia:** ' + result.url;
+  const langLabel = result.lang === 'hi' ? '🇮🇳 हिन्दी' : '🌐 English';
+  const introLines = {
+    normal: `📚 Wikipedia से मिला <strong>${addr}</strong>! ✨`,
+    dost:   `📚 Wikipedia se dhundha <strong>${addr}</strong>! 🔍`,
+    girlfriend: `🌸 <strong>${addr}</strong>, Wikipedia pe milaa! 💕`
+  };
+  const intro = introLines[aiMode] || introLines.normal;
+
+  // Truncate extract nicely at sentence boundary
+  let extract = result.extract.trim();
+  if (extract.length > 480) {
+    const cut = extract.lastIndexOf('. ', 480);
+    extract = (cut > 100 ? extract.substring(0, cut + 1) : extract.substring(0, 480)) + '...';
+  }
+
+  return `__WIKI_CARD__${JSON.stringify({intro, title: result.title, extract, url: result.url, lang: langLabel})}`;
+}
+
+function buildWikiCard(dataStr) {
+  try {
+    const d = JSON.parse(dataStr);
+    const card = document.createElement('div');
+    card.innerHTML = `
+      <div style="font-size:13px;color:var(--muted);margin-bottom:7px;font-family:'DM Sans',sans-serif;">${d.intro}</div>
+      <div class="wiki-card">
+        <div class="wiki-card-head">
+          <div class="wiki-logo">📖</div>
+          <span class="wiki-head-title">Wikipedia</span>
+          <span class="wiki-head-badge">FREE SEARCH</span>
+        </div>
+        <div class="wiki-card-body">
+          <div class="wiki-topic">${d.title}</div>
+          <div class="wiki-extract">${d.extract}</div>
+        </div>
+        <div class="wiki-card-foot">
+          <a class="wiki-open-btn" href="${d.url}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+            Wikipedia पर पढ़ें
+          </a>
+          <span class="wiki-lang-badge">${d.lang}</span>
+        </div>
+      </div>`;
+    return card;
+  } catch(e) { return null; }
 }
 
 // ══════════════════════════════════════
@@ -2288,49 +2396,48 @@ function runThinkingAnimation() {
 
 
 // ══════════════════════════════════════
-// SMART FALLBACK — No 404 card ever!
-// Always give helpful response
+// SMART FALLBACK — Wikipedia retry with broader query
+// NENA searches herself — never sends user to Google!
 // ══════════════════════════════════════
-function buildSmartFallback(userText) {
-  const t = userText.toLowerCase();
+async function buildSmartFallback(userText) {
   const addr = aiMode === 'dost' ? 'yaar' : aiMode === 'girlfriend' ? 'jaan' : 'जानू';
 
-  // Try to give topic-relevant response
-  if (/(kya hai|what is|explain|batao|bata|samjhao|meaning|matlab)/.test(t)) {
-    const topic = userText.replace(/kya hai|what is|explain|batao|bata|samjhao|meaning|matlab|\?|!|जानू|yaar|jaan|please/gi,'').trim();
-    return `🤔 **"${topic}"** ke baare mein:\n\nMujhe is topic ki detailed info abhi nahi mili ${addr}! 😅\n\nLekin tum yeh try karo:\n🔍 **Google:** google.com/search?q=${encodeURIComponent(topic)}\n📚 **Wikipedia:** en.wikipedia.org/wiki/${encodeURIComponent(topic.replace(/ /g,'_'))}\n\nOr aur clearly poochho — main dobara try karungi! 💕`;
+  // Real-time data NENA truly cannot have — only these get a short honest note
+  const t = userText.toLowerCase();
+  if (/(live score|aaj ka score|abhi score|breaking news|stock price|aaj ka rate|live weather|current weather|abhi mausam)/.test(t)) {
+    const liveItems = {
+      score: `🏏 Live score ke liye ${addr}, main realtime data nahi dekh sakti — par cricket.com ya ESPNcricinfo check karo! 💕`,
+      news: `📰 Breaking news ke liye ${addr}, NDTV ya Aaj Tak app kholo — main live news nahi dekh sakti! 💕`,
+      stock: `📈 Live stock price ke liye ${addr}, NSE/BSE app check karo — main realtime market nahi dekh sakti! 💕`,
+    };
+    if (/(score)/.test(t)) return liveItems.score;
+    if (/(news|khabar)/.test(t)) return liveItems.news;
+    if (/(stock|share|sensex|nifty)/.test(t)) return liveItems.stock;
   }
 
-  if (/(kaun|who is|kon hai|kon tha|kaun tha)/.test(t)) {
-    const name = userText.replace(/kaun|who is|kon hai|kon tha|kaun tha|hai|tha|the|\?|जानू|yaar|jaan/gi,'').trim();
-    return `🧑 **${name}** ke baare mein:\n\nIs person ki info Wikipedia pe nahi mili ${addr}! 😅\n\nTry karo:\n🔍 Google pe search karo: **"${name}"**\n📱 Ya Wikipedia pe jaao!\n\nNaam thoda aur clearly likhoge toh main dhundh sakti hoon! 💕🌸`;
+  // For everything else — try Wikipedia with a broader/simplified query
+  updateTypingLabel('🔄 Dobara Wikipedia try kar rahi hoon...');
+  const shorterQuery = userText
+    .replace(/kya hai|kaun hai|kaun tha|kab hua|bata|batao|please|जानू|yaar|jaan|ke baare mein|के बारे में|\?|!|।/gi, '')
+    .replace(/\s+/g,' ').trim()
+    .split(' ').slice(0, 4).join(' '); // Take first 4 meaningful words
+
+  const retryResult = await searchWikipedia(shorterQuery);
+  if (retryResult) {
+    const dataStr = JSON.stringify({
+      intro: `🔍 Mujhe mila ${addr}! Wikipedia se answer: ✨`,
+      title: retryResult.title,
+      extract: retryResult.extract.trim().substring(0, 480),
+      url: retryResult.url,
+      lang: retryResult.lang === 'hi' ? '🇮🇳 हिन्दी' : '🌐 English'
+    });
+    return '__WIKI_CARD__' + dataStr;
   }
 
-  if (/(kab|when|date|year|saal|kitne|how many|kitna)/.test(t)) {
-    return `📅 Yeh specific info ${addr} mujhe nahi mili abhi!\n\nLekin Google pe **"${userText.substring(0,40)}"** search karo — turant answer milega! 🔍\n\nOr aur details ke saath poochho, main try karungi! 💕`;
-  }
-
-  if (/(news|khabar|latest|aaj|today|current|abhi|2024|2025)/.test(t)) {
-    return `📰 Latest news ke liye ${addr}:\n\n🔍 **Google News:** news.google.com\n📱 **Inshorts App** — Hindi news\n🌐 **NDTV / Aaj Tak** website\n\nMain real-time news access nahi kar sakti — internet news sites check karo! 💕`;
-  }
-
-  if (/(price|kimat|cost|rate|kitne mein|कितने|दाम)/.test(t)) {
-    const item = userText.replace(/price|kimat|cost|rate|kitne mein|कितने|दाम|bata|batao|जानू|yaar|jaan|\?/gi,'').trim();
-    return `💰 **${item}** ki price:\n\nReal-time price main nahi bata sakti ${addr}!\n\nCheck karo:\n🛒 **Amazon India** — amazon.in\n🛍️ **Flipkart** — flipkart.com\n📱 Google pe **"${item} price india"** search karo!\n\nWahan accurate price milegi! 💕`;
-  }
-
-  if (/(recipe|banao|banana|kaise banta|kaise banate|cook|khana banana)/.test(t)) {
-    const dish = userText.replace(/recipe|banao|banana|kaise banta|kaise banate|cook|khana banana|जानू|yaar|jaan|\?/gi,'').trim();
-    return `🍳 **${dish} Recipe:**\n\nIs dish ki detailed recipe ke liye ${addr}:\n\n🌐 **YouTube** pe search karo: **"${dish} recipe"**\n📱 **Cookpad App** — best recipes\n🔍 Google: **"${dish} ghar par kaise banaye"**\n\nVideo dekh ke banana easy hoga! 💕😊`;
-  }
-
-  // Generic smart fallback - never show 404
-  const responses = [
-    `🤔 Hmm ${addr}, yeh topic meri knowledge se thoda aage hai!\n\nLekin Google pe **"${userText.substring(0,50)}"** search karo — pakka answer milega! 🔍\n\nKuch aur poochho — games, jokes, motivation, coding — main help karungi! 💕`,
-    `😅 ${addr}, is baare mein mujhe zyada info nahi mili!\n\nTry karo:\n🔍 Google search karo\n📚 Wikipedia pe dhundho\n\nOr differently poochho — main dobara try karungi! 💕🌸`,
-    `💭 Interesting question ${addr}! Lekin yeh meri current knowledge se bahar hai.\n\n🔍 **Google pe search karo** — best answer milega!\n\nOr batao kya specifically jaanna hai — games, movies, history, coding? Main help karungi! 😊💕`,
-  ];
-  return responses[Math.floor(Math.random() * responses.length)];
+  // Last resort — honest but friendly, no Google links
+  const addr2 = addr;
+  const topic = userText.replace(/\?|!|।|जानू|yaar|jaan|please/gi,'').trim().substring(0, 40);
+  return `😅 ${addr2}, **"${topic}"** ke baare mein Wikipedia pe kuch nahi mila!\n\nThoda aur clearly likho — main phir se dhundhuungi! 💕\n\nJaise: *"Sachin Tendulkar kaun hain"* ya *"Chandrayaan kya hai"*`;
 }
 
 // ══════════════════════════════════════
@@ -2393,11 +2500,36 @@ async function callAPI(userText) {
 
     const reply = formatWikiReply(wikiResult);
     if (reply === '__404__') {
-      // Wikipedia bhi nahi mila → smart fallback instead of 404 card
-      const fallback = buildSmartFallback(userText || '');
-      messages.push({role:'assistant', content: fallback});
-      appendMsg('ai', fallback, null, false);
-      if (voiceMode) speakText(fallback);
+      // Wikipedia nahi mila → retry with broader query (async now)
+      const fallback = await buildSmartFallback(userText || '');
+      if (fallback.startsWith('__WIKI_CARD__')) {
+        const dataStr = fallback.slice('__WIKI_CARD__'.length);
+        const parsed = JSON.parse(dataStr);
+        const plainText = `📚 Wikipedia: ${parsed.title}\n\n${parsed.extract}\n\n🔗 ${parsed.url}`;
+        messages.push({role:'assistant', content: plainText});
+        const bub = appendMsg('ai', '', null, false);
+        const cardEl = buildWikiCard(dataStr);
+        if (cardEl) bub.appendChild(cardEl);
+        else bub.appendChild(Object.assign(document.createElement('div'), {innerHTML: plainText.replace(/\n/g,'<br>')}));
+        if (voiceMode) speakText(`Wikipedia se mila: ${parsed.title}. ${parsed.extract.substring(0,200)}`);
+        showToast('📚 Wikipedia से जवाब मिला! ✨');
+      } else {
+        messages.push({role:'assistant', content: fallback});
+        appendMsg('ai', fallback, null, false);
+        if (voiceMode) speakText(fallback);
+      }
+    } else if (reply.startsWith('__WIKI_CARD__')) {
+      const dataStr = reply.slice('__WIKI_CARD__'.length);
+      const parsed = JSON.parse(dataStr);
+      const plainText = `📚 Wikipedia: ${parsed.title}\n\n${parsed.extract}\n\n🔗 ${parsed.url}`;
+      messages.push({role:'assistant', content: plainText});
+      // Append msg and inject wiki card
+      const bub = appendMsg('ai', '', null, false);
+      const cardEl = buildWikiCard(dataStr);
+      if (cardEl) bub.appendChild(cardEl);
+      else bub.appendChild(Object.assign(document.createElement('div'), {innerHTML: plainText.replace(/\n/g,'<br>')}));
+      if (voiceMode) speakText(`Wikipedia se mila: ${parsed.title}. ${parsed.extract.substring(0,200)}`);
+      showToast('📚 Wikipedia से जवाब मिला! ✨');
     } else {
       messages.push({role:'assistant', content: reply});
       appendMsg('ai', reply, null, false);
@@ -2407,10 +2539,11 @@ async function callAPI(userText) {
   } catch(err) {
     clearInterval(thinkInterval);
     removeTyping();
-    // Network error → smart fallback
-    const fallback = buildSmartFallback(userText || '');
-    messages.push({role:'assistant', content: fallback});
-    appendMsg('ai', fallback, null, false);
+    // Network error → honest short message, no Google links
+    const addr = aiMode === 'dost' ? 'yaar' : aiMode === 'girlfriend' ? 'jaan' : 'जानू';
+    const errMsg = `⚠️ ${addr}, internet connection slow lag raha hai! Thodi der mein dobara poochho — main zaroor dhundhuungi! 💕`;
+    messages.push({role:'assistant', content: errMsg});
+    appendMsg('ai', errMsg, null, false);
     if (voiceMode) speakText(fallback);
   }
 
@@ -2898,6 +3031,43 @@ function vsDownload(){
 }
 
 if(window.speechSynthesis){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}
+
+// ══════════════════════════════════════
+// WIKIPEDIA DIRECT SEARCH MODAL
+// ══════════════════════════════════════
+function openWikiSearch() {
+  const modal = document.getElementById('wikiSearchModal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+    setTimeout(() => document.getElementById('wikiSearchInput')?.focus(), 150);
+  }
+}
+
+function closeWikiSearch() {
+  const modal = document.getElementById('wikiSearchModal');
+  if (modal) { modal.classList.add('hidden'); modal.style.display = 'none'; }
+}
+
+function setWikiQuery(q) {
+  const inp = document.getElementById('wikiSearchInput');
+  if (inp) { inp.value = q; inp.focus(); }
+}
+
+async function doWikiSearch() {
+  const inp = document.getElementById('wikiSearchInput');
+  const query = inp ? inp.value.trim() : '';
+  if (!query) { showToast('⚠️ कुछ तो लिखो जानू!'); return; }
+  closeWikiSearch();
+  // Send as a message so it goes through full Wikipedia flow
+  userInput.value = query;
+  sendMessage();
+}
+
+// Close modal on backdrop click
+document.getElementById('wikiSearchModal')?.addEventListener('click', function(e) {
+  if (e.target === this) closeWikiSearch();
+});
 </script>
 
 </body>
